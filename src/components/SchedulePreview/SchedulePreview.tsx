@@ -545,7 +545,8 @@ const SchedulePreview: React.FC<SchedulePreviewProps> = ({
                 <Box sx={{ 
                   display: "flex", 
                   flexDirection: "column", 
-                  alignSelf: "center" 
+                  alignSelf: "center",
+                  paddingTop: "6px"
                 }}>
                   <Typography className="titan-one-font" variant="h5" sx={{ color: currentTheme.colors.textPrimary }}>
                     No Activities

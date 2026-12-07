@@ -93,7 +93,7 @@ const AppContent = () => {
   });
 
   useEffect(() => {
-    const savedData = localStorage.getItem('schedule-maker-data');
+    const savedData = localStorage.getItem('schedule-maker-appData');
     if (savedData) {
       try {
         const parsedData = JSON.parse(savedData);
@@ -178,7 +178,7 @@ const AppContent = () => {
       };
       
       try {
-        localStorage.setItem('schedule-maker-data', JSON.stringify(newData));
+        localStorage.setItem('schedule-maker-appData', JSON.stringify(newData));
       } catch (error) {
         console.error('Failed to save image transform to localStorage:', error);
       }
@@ -195,7 +195,7 @@ const AppContent = () => {
       };
       
       try {
-        localStorage.setItem('schedule-maker-data', JSON.stringify(newData));
+        localStorage.setItem('schedule-maker-appData', JSON.stringify(newData));
       } catch (error) {
         console.error('Failed to save background transform to localStorage:', error);
       }

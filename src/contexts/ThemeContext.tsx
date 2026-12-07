@@ -9,7 +9,7 @@ interface ThemeProviderProps {
 
 const loadThemeFromStorage = () => {
   try {
-    const savedTheme = localStorage.getItem('schedule-maker-theme');
+    const savedTheme = localStorage.getItem('schedule-maker-appTheme');
     if (savedTheme) {
       const { themeId, isDarkMode } = JSON.parse(savedTheme);
       const theme = themes.find((t) => t.id === themeId);
@@ -24,7 +24,7 @@ const loadThemeFromStorage = () => {
 const saveThemeToStorage = (themeId: string, isDarkMode: boolean) => {
   try {
     const themeData = { themeId, isDarkMode };
-    localStorage.setItem('schedule-maker-theme', JSON.stringify(themeData));
+    localStorage.setItem('schedule-maker-appTheme', JSON.stringify(themeData));
   } catch (error) {
     console.error('Failed to save theme to localStorage:', error);
   }

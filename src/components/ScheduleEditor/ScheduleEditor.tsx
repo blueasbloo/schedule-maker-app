@@ -94,7 +94,7 @@ const ScheduleEditor: React.FC<ScheduleEditorProps> = ({ scheduleData, setSchedu
     if (scheduleData) {
       const timeoutId = setTimeout(() => {
         try {
-          localStorage.setItem('schedule-maker-data', JSON.stringify(scheduleData));
+          localStorage.setItem('schedule-maker-appData', JSON.stringify(scheduleData));
         } catch (error) {
           console.error('Failed to save schedule data:', error);
         }
@@ -109,7 +109,7 @@ const ScheduleEditor: React.FC<ScheduleEditorProps> = ({ scheduleData, setSchedu
       if (!hasAttemptedImageLoad && !scheduleData.backgroundImage) {
         setHasAttemptedImageLoad(true);
         
-        const savedImage = localStorage.getItem('schedule-maker-image');
+        const savedImage = localStorage.getItem('schedule-maker-appImage');
         if (savedImage) {
           try {
             const imageData = JSON.parse(savedImage);
@@ -280,7 +280,7 @@ const ScheduleEditor: React.FC<ScheduleEditorProps> = ({ scheduleData, setSchedu
           if (dataString.length > 4.5 * 1024 * 1024) {
             alert('Image is large and may not persist between sessions. Consider using a smaller image.');
           } else {
-            localStorage.setItem('schedule-maker-image', dataString);
+            localStorage.setItem('schedule-maker-appImage', dataString);
           }
         } catch (error) {
           console.error('Failed to save image to localStorage:', error);
@@ -296,7 +296,7 @@ const ScheduleEditor: React.FC<ScheduleEditorProps> = ({ scheduleData, setSchedu
 
   const clearSavedImage = () => {
     try {
-      localStorage.removeItem('schedule-maker-image');
+      localStorage.removeItem('schedule-maker-appImage');
       setScheduleData((prev) => ({
         ...prev,
         backgroundImage: null,
