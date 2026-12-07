@@ -1,69 +1,57 @@
-# React + TypeScript + Vite
+# Stream Schedule Maker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Create a weekly stream schedule image with your own theme, timezones, social handles and artwork, then export it as PNG or JPEG. Built with React, TypeScript, Vite and Material UI, and also available as an Electron desktop app.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev            # web app (Vite)
+npm run electron:dev   # desktop app
+npm run build          # type-check and production build
+npm run electron:build # package the desktop app
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## How to Use
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Getting Started
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Choose a color theme and toggle light/dark mode.
+- Select the starting day of the week.
+- Choose your timezone(s) and enter your social media handle(s).
+- Choose a schedule layout, upload a background image, and add activities.
+
+### Creating Your Schedule
+
+- Click a day to customize it, then use **Add Entry** to add an activity.
+- Choose **Stream** or **Offline** as the activity type. Offline entries show your custom text, or "OFFLINE" by default.
+- Set the time (24-hour format, or switch off **Show time** to hide it), title, subtitle, member-only status, and tags.
+
+### Timezone Configuration
+
+- Open **Timezone Settings** and enable up to 3 timezones.
+- Times are converted automatically in the Preview, and time tags indicate when an activity falls on the next day in a given timezone.
+
+### Social Media Handles
+
+- Open **Social Media** and add up to 5 handles (YouTube, Twitch, Twitter, TikTok, Discord).
+- Toggle **Show Artist** to display the artist's name/handle in the Preview.
+- Handles appear as chips with platform icons at the bottom of the image section.
+
+### Layout Configuration
+
+- Open **Layout Settings** to set the title shown above the schedule.
+- Toggle **Transparent Background** to use your uploaded image as the full background.
+- Choose **Left Side** (content left, image right) or **Right Side** (content right, image left) to fit your image composition.
+
+### Customizing Your Image
+
+- Click **Upload Image**, then open the Preview tab and click the Settings icon above the image.
+- Drag to reposition; use sliders for scale and rotation; use buttons for 90° rotations and horizontal/vertical flips; use position inputs for precise adjustments.
+- Click **Reset All** to revert all changes.
+
+### Exporting Your Schedule
+
+- Click **Export Schedule** in the Preview and choose PNG or JPEG.
+- Exports are 16:9, in Standard (1600x900) or High (1920x1080) quality.
