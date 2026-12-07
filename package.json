@@ -4,7 +4,7 @@
   "author": "Bloo",
   "main": "electron/main.cjs",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "homepage": "https://blueasbloo.github.io/schedule-maker-app/",
   "scripts": {
