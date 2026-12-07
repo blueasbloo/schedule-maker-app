@@ -19,6 +19,7 @@ function createWindow() {
     return { action: "deny" };
   });
 
+  if (isDev) win.setIcon(path.join(__dirname, "../build/temp-logo.png"));
   if (isDev) win.loadURL("http://localhost:5173");
   else win.loadFile(path.join(__dirname, "../dist/index.html"));
 }
