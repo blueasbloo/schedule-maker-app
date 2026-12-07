@@ -6,7 +6,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://blueasbloo.github.io/schedule-maker/",
+  "homepage": "https://blueasbloo.github.io/schedule-maker-app/",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
